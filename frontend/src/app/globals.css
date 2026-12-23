@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #050a0c;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* Sharp tactical scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f3d3e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Subtle tactical radar grid background */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.tactical-grid-tight {
+  background-image:
+    linear-gradient(to right, rgba(15, 61, 62, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 61, 62, 0.35) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes radarPing {
+  0% {
+    r: 5;
+    opacity: 0.9;
+    stroke-width: 1.5;
+  }
+  100% {
+    r: 22;
+    opacity: 0;
+    stroke-width: 0.5;
+  }
+}
+
+.radar-ping-circle {
+  animation: radarPing 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.radar-ping-circle-fast {
+  animation: radarPing 1.4s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
