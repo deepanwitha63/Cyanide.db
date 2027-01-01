@@ -3,7 +3,7 @@ name: Keep Supabase Awake
 on:
   schedule:
     - cron: '0 0 */3 * *' # Runs every 3 days at midnight UTC
-  workflow_dispatch:       # Lets you trigger a manual test anytime
+  workflow_dispatch:      # Lets you trigger a manual test anytime
 
 jobs:
   ping:
@@ -11,6 +11,5 @@ jobs:
     steps:
       - name: Ping Supabase Database
         run: |
-          curl -f -s "${{ secrets.SUPABASE_URL }}/auth/v1/health/projects?select=id&limit=1" \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" 
-            
+          curl -f -s "${{ secrets.SUPABASE_URL }}/auth/v1/health" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}"
